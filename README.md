@@ -85,4 +85,3 @@ Near the top of `quiz.py` you can change:
 - 🧠 [Anthropic Python SDK](https://github.com/anthropics/anthropic-sdk-python) for the questions
 - 📋 [Pydantic](https://github.com/pydantic/pydantic) to keep Claude's answers in the right format
 - 🖼️ [Pillow](https://github.com/python-pillow/Pillow) for the background image
-# Your_own_True_False_Quiz
