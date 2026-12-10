@@ -39,7 +39,7 @@ old_questions = []                                          # what the ai alread
 
 # ------------------ claude ------------------
 
-client = anthropic.Anthropic(timeout=60, max_retries=1)     # BAH!! if my silly billy forgets to load the key again, put it in .bashrc at this point bro
+client = anthropic.Anthropic()     # BAH!! if my silly billy forgets to load the key again, put it in .bashrc at this point bro
 MODEL = "claude-opus-5-5"
 
 
@@ -83,6 +83,7 @@ Mix true and false ones in a random order. Write in the same language as the top
     question_answers = []
     for q in response.parsed_output.questions[:amount]:                 # "take only the first [:amount] items". This is in case more questions arrive that what we asked, we just filter them the extras out.
         question_answers.append((q.text, q.answer))
+        #print(question_answers)
     
     return question_answers
 
@@ -102,10 +103,6 @@ def start_quiz(event=None):
 
     if not topic:                                                       # CHECK FOR EMPTY INPUT
         lbl_status.configure(text="Please type a topic first!", text_color=RUST)
-        return
-
-    if not os.environ.get("ANTHROPIC_API_KEY"):                         # no api key error message
-        lbl_status.configure(text="No API key found! Set ANTHROPIC_API_KEY first.", text_color=RUST)
         return
 
     amount = int(btn_questions.get())                                   # how many questions? segmented button value
@@ -129,15 +126,10 @@ def get_questions(topic, amount, result):
         result["questions"] = ask_claude(topic, amount)         # put the questions you'll get from def ask_claude() inside the dictionary
         if not result["questions"]:
             result["error"] = "No questions for that one, try another topic!"
-    except anthropic.AuthenticationError:
-        result["error"] = "Your API key doesn't work."
-    except anthropic.RateLimitError:
-        result["error"] = "Too many requests, wait a bit."
-    except anthropic.APIConnectionError:
-        result["error"] = "Can't reach Claude, check your internet."
-    except Exception as e:
+    except Exception as e:                                      # no api key, no internet, etc.
         print(e)
-        result["error"] = "Something went wrong, try again!"
+        result["error"] = "Something went wrong! Check your API key and internet."
+
 
 
 
